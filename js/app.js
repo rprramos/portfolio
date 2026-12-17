@@ -98,11 +98,7 @@
     }));
 
     if (catId === 'gastronomia') {
-      const pinned = mapped.filter((item) => item.url.startsWith('assets/gastronomia/destaque-'));
-      const rest = shuffleArray(
-        mapped.filter((item) => !item.url.startsWith('assets/gastronomia/destaque-'))
-      );
-      return [...pinned, ...rest];
+      return mapped;
     }
 
     return shuffleArray(mapped);
