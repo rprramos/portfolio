@@ -50,11 +50,24 @@
     }
   };
 
+  function shuffleArray(list) {
+    const arr = list.slice();
+    for (let i = arr.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
   function interleaveCategories(catList) {
+    const shuffledCats = catList.map((cat) => ({
+      ...cat,
+      photos: shuffleArray(cat.photos)
+    }));
     const result = [];
-    const maxLen = Math.max(...catList.map((c) => c.photos.length), 0);
+    const maxLen = Math.max(...shuffledCats.map((c) => c.photos.length), 0);
     for (let i = 0; i < maxLen; i += 1) {
-      for (const cat of catList) {
+      for (const cat of shuffledCats) {
         if (i < cat.photos.length) {
           result.push({
             url: cat.photos[i],
@@ -64,7 +77,7 @@
         }
       }
     }
-    return result;
+    return shuffleArray(result);
   }
 
   function getPhotosForCategory(catId) {
@@ -77,11 +90,22 @@
     }
     const found = categories.find((c) => c.id === catId);
     if (!found) return [];
-    return found.photos.map((url) => ({
+
+    const mapped = found.photos.map((url) => ({
       url,
       label: found.eyebrow,
       categoryLabel: found.label
     }));
+
+    if (catId === 'gastronomia') {
+      const pinned = mapped.filter((item) => item.url.startsWith('assets/gastronomia/destaque-'));
+      const rest = shuffleArray(
+        mapped.filter((item) => !item.url.startsWith('assets/gastronomia/destaque-'))
+      );
+      return [...pinned, ...rest];
+    }
+
+    return shuffleArray(mapped);
   }
 
   function updateHeaderInfo(catId, total) {
