@@ -143,11 +143,8 @@ window.PORTFOLIO_CATEGORIES = [
       'https://static.wixstatic.com/media/330681_f6ba724b5ee941928358e6383e97e8a9~mv2.jpg',
       'https://static.wixstatic.com/media/330681_04dea57e8ccd46398aabfa00bc4b6c4c~mv2.jpg',
       'https://static.wixstatic.com/media/330681_4b42408b46da4fbbaa3e97490bae79ce~mv2.jpg',
-      'https://static.wixstatic.com/media/330681_1992380e618c4280a3689efce8a0a735~mv2.jpg',
-      'https://static.wixstatic.com/media/330681_1e419017f274470e930edead6a83efb3~mv2.jpg',
       'https://static.wixstatic.com/media/330681_b2f5bc2228834a57b82832326a497969~mv2.jpg',
       'https://static.wixstatic.com/media/330681_dabc04231d014b048a790ffd4cb45ad5~mv2.jpg',
-      'https://static.wixstatic.com/media/330681_d83e2cf480ba4f9fbd32f6fe13677023~mv2.jpg',
       'https://static.wixstatic.com/media/330681_c7d7e994a1aa43a1af13e3f327cbf79b~mv2.jpg',
       'https://static.wixstatic.com/media/330681_1f112162bf8944d39a112f3f55e7f8b4~mv2.jpg',
       'https://static.wixstatic.com/media/330681_d7c6f28af85d480a8534d05b021b78e9~mv2.jpg'
