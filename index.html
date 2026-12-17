@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ensaios Fotográficos · Rodrigo Ramos | 3PS Produções</title>
+  <meta name="description" content="Portfólio oficial de ensaios fotográficos por Rodrigo Ramos: Pessoas (Casual, Sensual, Estúdio, Família, Gestante), Gastronomia, Arquitetura e Festas.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Header idêntico ao 3psproducoes.com com menu focado em ensaios -->
+  <header class="topbar">
+    <div class="navwrap">
+      <a class="logo-link" href="#inicio" aria-label="Início">
+        <img
+          class="logo"
+          src="https://rprramos.github.io/3psproducoes.com/assets/logo.png"
+          onerror="this.onerror=null;this.src='../Logomarcapng escuro.png';"
+          alt="Logomarca 3PS Produções"
+        >
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+
+      <nav class="nav" id="nav" aria-label="Categorias do Portfólio">
+        <button type="button" class="nav-link active" data-category="pessoas">Pessoas</button>
+        <button type="button" class="nav-link" data-category="casual">Casual</button>
+        <button type="button" class="nav-link" data-category="sensual">Sensual</button>
+        <button type="button" class="nav-link" data-category="estudio">Estúdio</button>
+        <button type="button" class="nav-link" data-category="familia">Família</button>
+        <button type="button" class="nav-link" data-category="gestante">Gestante</button>
+        <button type="button" class="nav-link" data-category="gastronomia">Gastronomia</button>
+        <button type="button" class="nav-link" data-category="arquitetura">Arquitetura</button>
+        <button type="button" class="nav-link" data-category="festas">Festas</button>
+      </nav>
+
+      <a class="navcta" href="https://wa.me/5521979223500" target="_blank" rel="noopener">Falar com Rodrigo ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero focado em Ensaios Fotográficos -->
+    <section class="hero noise" id="inicio">
+      <div class="orbit orbit-one"></div>
+      <div class="orbit orbit-two"></div>
+
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Ensaios Fotográficos · Rodrigo Ramos</div>
+          <h1 class="display">
+            Ensaios com <span class="gradient-text">direção, luz</span> e presença.
+          </h1>
+          <p class="lead">
+            Portfólio especializado em ensaios fotográficos de pessoas — casual, sensual, estúdio, família e gestante — além de produções de gastronomia, arquitetura e registros de festas.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="#galeria">Ver Ensaios de Pessoas ↓</a>
+            <a class="btn ghost" href="https://wa.me/5521979223500" target="_blank" rel="noopener">Agendar Ensaio ↗</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>140</strong>
+              <span>Ensaios de Pessoas</span>
+            </div>
+            <div class="stat-item">
+              <strong>255</strong>
+              <span>Fotos no Acervo</span>
+            </div>
+            <div class="stat-item">
+              <strong>RJ</strong>
+              <span>Estúdio &amp; Externa</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-mosaic" aria-label="Destaques de ensaios de pessoas">
+          <div class="hero-thumb" data-jump="casual">
+            <img src="https://static.wixstatic.com/media/330681_3b40d81761014a31bef041823b79c105~mv2.jpg" alt="Ensaio Casual">
+            <span>Pessoas · Casual</span>
+          </div>
+          <div class="hero-thumb" data-jump="estudio">
+            <img src="https://static.wixstatic.com/media/330681_b1b21dfd705b46a79b48f48bf6fa33b3~mv2.jpg" alt="Ensaio em Estúdio">
+            <span>Pessoas · Estúdio</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Faixa Letreiro Dourada -->
+    <div class="motion-ribbon" aria-hidden="true">
+      <div class="ribbon-track">
+        <span>CASUAL • SENSUAL • ESTÚDIO • FAMÍLIA • GESTANTE • GASTRONOMIA • ARQUITETURA • FESTAS •</span>
+        <span>CASUAL • SENSUAL • ESTÚDIO • FAMÍLIA • GESTANTE • GASTRONOMIA • ARQUITETURA • FESTAS •</span>
+        <span>CASUAL • SENSUAL • ESTÚDIO • FAMÍLIA • GESTANTE • GASTRONOMIA • ARQUITETURA • FESTAS •</span>
+      </div>
+    </div>
+
+    <!-- Galeria Principal por Categorias -->
+    <section class="section noise" id="galeria">
+      <div class="container">
+        <div class="gallery-header">
+          <div>
+            <div class="eyebrow" id="galleryEyebrow">Pessoas · Coleção Completa</div>
+            <h2 class="title" id="galleryTitle">Retratos, estúdio, família e gestante.</h2>
+            <p class="lead" id="galleryDesc">Todos os ensaios de pessoas reunidos: casual, sensual, estúdio, família e gestante.</p>
+          </div>
+          <div class="gallery-count-pill" id="galleryCount">140 fotos</div>
+        </div>
+
+        <!-- Filtros Agrupados na ordem: Pessoas -> Gastronomia -> Arquitetura -> Festas -->
+        <div class="filter-bar" role="region" aria-label="Filtro de categorias">
+          <div class="filter-row">
+            <span class="filter-group-label">Pessoas</span>
+            <button type="button" class="filter-btn active" data-category="pessoas">Todas de Pessoas <span class="count">140</span></button>
+            <button type="button" class="filter-btn" data-category="casual">Casual <span class="count">45</span></button>
+            <button type="button" class="filter-btn" data-category="sensual">Sensual <span class="count">38</span></button>
+            <button type="button" class="filter-btn" data-category="estudio">Estúdio <span class="count">16</span></button>
+            <button type="button" class="filter-btn" data-category="familia">Família <span class="count">29</span></button>
+            <button type="button" class="filter-btn" data-category="gestante">Gestante <span class="count">12</span></button>
+          </div>
+
+          <div class="filter-row">
+            <span class="filter-group-label">Outras Áreas</span>
+            <button type="button" class="filter-btn" data-category="gastronomia">Gastronomia <span class="count">46</span></button>
+            <button type="button" class="filter-btn" data-category="arquitetura">Arquitetura <span class="count">33</span></button>
+            <button type="button" class="filter-btn" data-category="festas">Festas <span class="count">36</span></button>
+            <button type="button" class="filter-btn" data-category="todas">Acervo Completo <span class="count">255</span></button>
+          </div>
+        </div>
+
+        <!-- Grid Masonry -->
+        <div class="photo-grid" id="photoGrid"></div>
+
+        <div class="load-more-wrap" id="loadMoreWrap" hidden>
+          <button type="button" class="btn outline" id="loadMoreBtn">Carregar mais fotos +</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visão Geral das Áreas (Seção Concreto) -->
+    <section class="section section-concrete noise" id="areas">
+      <div class="container">
+        <div class="eyebrow">Especialidades</div>
+        <h2 class="title">Ensaios com direção autoral em cada segmento.</h2>
+        <p class="lead">Do retrato pessoal à fotografia comercial e de espaços, cada produção recebe cuidado técnico e estética cinematográfica.</p>
+
+        <div class="pillars-grid">
+          <div class="pillar-card featured">
+            <div>
+              <span class="pillar-num">01 / Foco Principal · Pessoas · 140 fotos</span>
+              <h3>Casual, Sensual, Estúdio, Família &amp; Gestante</h3>
+              <p>Direção de pose, iluminação personalizada e sensibilidade para retratos individuais, casais e histórias em família.</p>
+            </div>
+            <button type="button" class="btn" data-jump="pessoas">Explorar Ensaios de Pessoas →</button>
+          </div>
+
+          <div class="pillar-card">
+            <div>
+              <span class="pillar-num">02 / Gastronomia · 46 fotos</span>
+              <h3>Pratos que vendem pelo olhar</h3>
+              <p>Composição, texturas e luz controlada para cardápios, delivery, redes sociais e campanhas de restaurantes.</p>
+            </div>
+            <button type="button" class="btn dark" data-jump="gastronomia">Ver Gastronomia →</button>
+          </div>
+
+          <div class="pillar-card">
+            <div>
+              <span class="pillar-num">03 / Arquitetura · 33 fotos</span>
+              <h3>Interiores, Linhas &amp; Amplitude</h3>
+              <p>Fotografia arquitetônica que valoriza projetos, materiais, iluminação e perspectiva de cada ambiente.</p>
+            </div>
+            <button type="button" class="btn dark" data-jump="arquitetura">Ver Arquitetura →</button>
+          </div>
+
+          <div class="pillar-card">
+            <div>
+              <span class="pillar-num">04 / Festas · 36 fotos</span>
+              <h3>Cobertura de Eventos &amp; Celebrações</h3>
+              <p>Registro espontâneo da energia, dos detalhes da decoração e dos momentos mais marcantes da noite.</p>
+            </div>
+            <button type="button" class="btn dark" data-jump="festas">Ver Festas →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="cta noise" id="contato">
+      <div class="container cta-wrap">
+        <h2>Pronto para agendar o seu próximo <span>ensaio fotográfico</span>?</h2>
+        <a class="btn dark" href="https://wa.me/5521979223500" target="_blank" rel="noopener">Falar com Rodrigo ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer idêntico ao 3psproducoes.com -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <img
+          class="footer-logo"
+          src="https://rprramos.github.io/3psproducoes.com/assets/logo.png"
+          onerror="this.onerror=null;this.src='../Logomarcapng escuro.png';"
+          alt="Logomarca 3PS Produções"
+        >
+      </div>
+      <nav class="footer-nav" aria-label="Categorias no rodapé">
+        <b>Explorar</b>
+        <a href="#galeria" data-jump="casual">Casual</a>
+        <a href="#galeria" data-jump="sensual">Sensual</a>
+        <a href="#galeria" data-jump="estudio">Estúdio</a>
+        <a href="#galeria" data-jump="familia">Família</a>
+        <a href="#galeria" data-jump="gestante">Gestante</a>
+        <a href="#galeria" data-jump="gastronomia">Gastronomia</a>
+        <a href="#galeria" data-jump="arquitetura">Arquitetura</a>
+        <a href="#galeria" data-jump="festas">Festas</a>
+      </nav>
+      <nav class="footer-nav" aria-label="Redes sociais">
+        <b>Conectar</b>
+        <a href="https://www.instagram.com/videomakerrodrigoramos/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@videomakerrodrigoramos" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.linkedin.com/in/rprramos/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://wa.me/5521979223500" target="_blank" rel="noopener">WhatsApp</a>
+      </nav>
+      <div class="footer-quote">
+        “O que constrói uma marca não é só o que ela vende. É o que ela faz as pessoas sentirem — e lembrarem.”
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 · Fotografia &amp; Produção Audiovisual</span>
+      <span>Rodrigo Ramos · Rio de Janeiro</span>
+      <a href="#inicio">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante Voltar ao Topo -->
+  <a class="back-to-top" id="backToTop" href="#inicio" aria-label="Voltar ao topo">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+    Topo
+  </a>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada da fotografia">
+    <div class="lightbox-top">
+      <div class="lightbox-meta">
+        <span class="eyebrow" id="lightboxCategory">Categoria</span>
+        <span class="lightbox-counter" id="lightboxCounter">1 / 1</span>
+      </div>
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Fechar visualização">✕</button>
+    </div>
+
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Foto anterior">←</button>
+      <img id="lightboxImg" src="" alt="Fotografia ampliada">
+      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Próxima foto">→</button>
+    </div>
+  </div>
+
+  <script src="js/photos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
