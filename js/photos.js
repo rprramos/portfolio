@@ -223,6 +223,7 @@ window.PORTFOLIO_CATEGORIES = [
     description: 'Produção visual para restaurantes, chefs e marcas que precisam despertar o apetite à primeira vista.',
     photos: [
       'assets/gastronomia/destaque-1.jpg',
+      'assets/gastronomia/extra-04.jpg',
       'assets/gastronomia/destaque-2.jpg',
       'assets/gastronomia/destaque-3.jpg',
       'https://static.wixstatic.com/media/330681_de1283138c8f4e4492c33ef8dec6e730~mv2.jpg',
@@ -264,7 +265,6 @@ window.PORTFOLIO_CATEGORIES = [
       'https://static.wixstatic.com/media/330681_12adf71d5bd44cd39c278e0e4bf99629~mv2.jpg',
       'https://static.wixstatic.com/media/330681_eb6fb456ed794f3bb0e29ddd15668b09~mv2.jpg',
       'https://static.wixstatic.com/media/330681_65d0f7cb184149cfadab19327b382048~mv2.jpg',
-      'assets/gastronomia/extra-04.jpg',
       'https://static.wixstatic.com/media/330681_19d98b1f351d48e5bd934a10f1a5ae29~mv2.jpg',
       'https://static.wixstatic.com/media/330681_7977e9a6fac4431a9c12c8e1171c0bf3~mv2.jpg',
       'https://static.wixstatic.com/media/330681_c6bebeb40f8240c990fdb59625a52056~mv2.jpg',
