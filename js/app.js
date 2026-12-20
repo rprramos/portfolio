@@ -46,7 +46,7 @@
     pessoas: {
       eyebrow: 'Pessoas · Coleção Completa',
       title: 'Retratos, estúdio, família e gestante.',
-      description: 'Todos os ensaios de pessoas reunidos: casual, sensual, estúdio, família e gestante.'
+      description: 'Ensaios de pessoas reunidos: casual, estúdio, família e gestante. Para ensaios sensuais, acesse a aba exclusiva Sensual.'
     }
   };
 
@@ -85,7 +85,7 @@
       return interleaveCategories(categories);
     }
     if (catId === 'pessoas') {
-      const pessoasCats = categories.filter((c) => c.group === 'pessoas');
+      const pessoasCats = categories.filter((c) => c.group === 'pessoas' && c.id !== 'sensual');
       return interleaveCategories(pessoasCats);
     }
     const found = categories.find((c) => c.id === catId);
