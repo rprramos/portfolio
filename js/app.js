@@ -275,6 +275,104 @@
     });
   }
 
+  // Smooth anchor scroll that tracks live target position even while lazy masonry images expand above it
+  let activeScrollCleanup = null;
+
+  function scrollToSection(id) {
+    const target = document.getElementById(id);
+    if (!target) return;
+
+    if (activeScrollCleanup) {
+      activeScrollCleanup();
+      activeScrollCleanup = null;
+    }
+
+    // Ensure target reveal elements are visible right away
+    target.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-visible'));
+    if (target.hasAttribute('data-reveal')) target.classList.add('is-visible');
+
+    const getHeaderOffset = () => {
+      const topbar = document.querySelector('.topbar');
+      return (topbar ? topbar.getBoundingClientRect().height : 88) + 8;
+    };
+
+    let canceled = false;
+    let rafId = null;
+    let resizeObserver = null;
+    let settleTimer = null;
+
+    const cleanup = () => {
+      canceled = true;
+      if (rafId) cancelAnimationFrame(rafId);
+      if (resizeObserver) resizeObserver.disconnect();
+      if (settleTimer) clearTimeout(settleTimer);
+      window.removeEventListener('wheel', cleanup);
+      window.removeEventListener('touchstart', cleanup);
+      window.removeEventListener('keydown', onKeyCancel);
+    };
+
+    const onKeyCancel = (e) => {
+      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Space', ' '].includes(e.key)) {
+        cleanup();
+      }
+    };
+
+    activeScrollCleanup = cleanup;
+    window.addEventListener('wheel', cleanup, { passive: true });
+    window.addEventListener('touchstart', cleanup, { passive: true });
+    window.addEventListener('keydown', onKeyCancel);
+
+    // Jump quickly using live-tracked rAF so layout shifts in #photoGrid never leave us short
+    const startY = window.scrollY;
+    const duration = 480;
+    const startTime = performance.now();
+
+    function step(now) {
+      if (canceled) return;
+      const elapsed = now - startTime;
+      const t = Math.min(1, elapsed / duration);
+      const ease = 1 - Math.pow(1 - t, 3);
+      const liveTargetY = Math.max(0, target.getBoundingClientRect().top + window.scrollY - getHeaderOffset());
+      const nextY = startY + (liveTargetY - startY) * ease;
+      window.scrollTo({ top: nextY, behavior: 'instant' });
+
+      if (t < 1) {
+        rafId = requestAnimationFrame(step);
+      } else {
+        // Final snap + stabilize briefly while any lazy images above finish decoding
+        const snap = () => {
+          if (canceled) return;
+          const delta = target.getBoundingClientRect().top - getHeaderOffset();
+          if (Math.abs(delta) > 2) {
+            window.scrollBy({ top: delta, behavior: 'instant' });
+          }
+        };
+        snap();
+        if ('ResizeObserver' in window && photoGrid) {
+          resizeObserver = new ResizeObserver(() => snap());
+          resizeObserver.observe(photoGrid);
+        }
+        settleTimer = setTimeout(cleanup, 1800);
+      }
+    }
+
+    rafId = requestAnimationFrame(step);
+  }
+
+  document.querySelectorAll('a[href="#clube"], a[href="#planos-clube"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const targetId = (link.getAttribute('href') || '').replace('#', '');
+      if (!targetId) return;
+      e.preventDefault();
+      if (nav && nav.classList.contains('open')) {
+        nav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+      history.replaceState(null, '', `#${targetId}`);
+      scrollToSection(targetId);
+    });
+  });
+
   // Lightbox events
   lightboxClose.addEventListener('click', closeLightbox);
   lightboxPrev.addEventListener('click', () => stepLightbox(-1));
@@ -322,4 +420,125 @@
     : 'pessoas';
 
   selectCategory(initialValid, { scroll: initialValid !== 'pessoas', updateHash: false });
+  if (initialHash === 'clube' || initialHash === 'planos-clube') {
+    setTimeout(() => scrollToSection(initialHash), 120);
+  }
+
+  // =========================================================
+  // INTERATIVIDADE DO CLUBE DE ASSINATURA 3P'S
+  // =========================================================
+
+  // 1. Scroll-reveal choreography via IntersectionObserver
+  const revealEls = Array.from(document.querySelectorAll('[data-reveal]'));
+  if ('IntersectionObserver' in window && revealEls.length) {
+    const revealObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+    );
+    revealEls.forEach((el) => revealObs.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  // 2. Subtle mouse-tracked brushed-gold sheen on cards
+  document.querySelectorAll('[data-glow]').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      card.style.setProperty('--mx', `${x.toFixed(1)}%`);
+      card.style.setProperty('--my', `${y.toFixed(1)}%`);
+    });
+  });
+
+  // 3. Interactive location card photo switcher (click dots or click image)
+  document.querySelectorAll('[data-loc-gallery]').forEach((card) => {
+    const urls = (card.dataset.locGallery || '').split('|').filter(Boolean);
+    const captions = (card.dataset.locCaptions || '').split('|');
+    const img = card.querySelector('img');
+    const captionEl = card.querySelector('.club-loc-caption');
+    const dots = Array.from(card.querySelectorAll('.loc-dot'));
+    let activeIdx = 0;
+
+    function switchTo(idx) {
+      if (!urls[idx] || idx === activeIdx) return;
+      activeIdx = idx;
+      if (img) {
+        img.classList.add('is-switching');
+        setTimeout(() => {
+          img.src = urls[idx];
+          img.onload = () => img.classList.remove('is-switching');
+          setTimeout(() => img.classList.remove('is-switching'), 260);
+        }, 120);
+      }
+      if (captionEl && captions[idx]) {
+        captionEl.textContent = captions[idx];
+      }
+      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+    }
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', (e) => {
+        e.stopPropagation();
+        switchTo(Number(dot.dataset.locIdx || 0));
+      });
+    });
+
+    card.addEventListener('click', () => {
+      switchTo((activeIdx + 1) % urls.length);
+    });
+  });
+
+  // 4. Interactive Billing Toggle (Monthly 12x vs Annual total & cost/photo)
+  const billingBtns = Array.from(document.querySelectorAll('.billing-btn'));
+  billingBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.billing || 'monthly';
+      billingBtns.forEach((b) => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('[data-monthly][data-annual]').forEach((el) => {
+        el.innerHTML = mode === 'annual' ? el.dataset.annual : el.dataset.monthly;
+      });
+    });
+  });
+
+  // 5. Interactive Goal Filter Pills for the 4 Plans
+  const planFilterPills = Array.from(document.querySelectorAll('.plan-filter-pill'));
+  const planCards = Array.from(document.querySelectorAll('.club-plan'));
+  planFilterPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const filter = pill.dataset.planFilter || 'all';
+      planFilterPills.forEach((p) => p.classList.toggle('active', p === pill));
+      planCards.forEach((card) => {
+        const tags = (card.dataset.planTags || '').split(/\s+/);
+        if (filter === 'all') {
+          card.classList.remove('is-dimmed', 'is-highlighted');
+        } else if (tags.includes(filter)) {
+          card.classList.remove('is-dimmed');
+          card.classList.add('is-highlighted');
+        } else {
+          card.classList.add('is-dimmed');
+          card.classList.remove('is-highlighted');
+        }
+      });
+    });
+  });
+
+  // 6. Accordion: keep one FAQ item open at a time for clean UX
+  const faqItems = Array.from(document.querySelectorAll('.club-faq-item'));
+  faqItems.forEach((item) => {
+    item.addEventListener('toggle', () => {
+      if (item.open) {
+        faqItems.forEach((other) => {
+          if (other !== item && other.open) other.open = false;
+        });
+      }
+    });
+  });
 })();
